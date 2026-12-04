@@ -49,13 +49,20 @@ header h1 {
   font-weight: bold;
   color: var(--accent);
   line-height: 1.1;
-  word-break: break-all;
+  /* 長いキー名でも折り返さず1行の高さに固定（はみ出し分は省略記号で表示） */
+  height: 1.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hero-code {
   margin-top: 8px;
   font-size: 1.2rem;
   color: var(--muted);
+  /* 未入力（空文字）時も1行分の高さを確保 */
+  line-height: 1.5;
+  height: 1.5em;
 }
 
 /* 詳細カードのグリッド */
