@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyCode Viewer</title>
+  <!-- スタイルシートの読み込み -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>KeyCode Viewer</h1><br>
+    </header>
+
+    <!-- 最後に押されたキーの大きな表示 -->
+    <section class="hero" aria-live="polite">
+      <div id="hero-key" class="hero-key">-</div>
+      <div id="hero-code" class="hero-code"></div>
+    </section>
+
+    <!-- キー情報の詳細カード -->
+    <section class="cards">
+      <div class="card" data-field="key">
+        <span class="label">event.key</span>
+        <span class="value" id="val-key">-</span>
+      </div>
+      <div class="card" data-field="code">
+        <span class="label">event.code</span>
+        <span class="value" id="val-code">-</span>
+      </div>
+      <div class="card" data-field="keyCode">
+        <span class="label">event.keyCode</span>
+        <span class="value" id="val-keycode">-</span>
+      </div>
+      <div class="card" data-field="which">
+        <span class="label">event.which</span>
+        <span class="value" id="val-which">-</span>
+      </div>
+      <div class="card" data-field="location">
+        <span class="label">event.location</span>
+        <span class="value" id="val-location">-</span>
+      </div>
+      <div class="card" data-field="repeat">
+        <span class="label">event.repeat</span>
+        <span class="value" id="val-repeat">-</span>
+      </div>
+    </section>
+
+    <!-- 修飾キーの押下状態 -->
+    <section class="modifiers">
+      <span class="mod" id="mod-shift">Shift</span>
+      <span class="mod" id="mod-ctrl">Ctrl</span>
+      <span class="mod" id="mod-alt">Alt</span>
+      <span class="mod" id="mod-meta">Meta</span>
+    </section>
+
+    <!-- 入力履歴 -->
+    <section class="history">
+      <div class="history-header">
+        <h2>履歴</h2>
+        <button type="button" id="clear-history">クリア</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>key</th>
+            <th>code</th>
+            <th>keyCode</th>
+            <th>修飾キー</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- スクリプトの読み込み（file:// で動作させるため通常スクリプトとして読み込む） -->
+  <script src="./js/main.js"></script>
+</body>
+</html>
